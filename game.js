@@ -19,6 +19,7 @@ let animationId = null;
 let currentDifficulty = 'medium';
 let isPaused = false;
 let previousGameState = '';
+let currentLeaderboardTab = 'local'; // 'local' or 'global'
 
 // NEW: Lives and Level System
 let lives = 3;
@@ -842,31 +843,87 @@ function saveScore(status) {
         date: new Date().toLocaleDateString()
     });
 
-    leaderboard.sort((a, b) => b.score - a.score);
-    const topScores = leaderboard.slice(0, 10);
-    saveLeaderboard(topScores);
+    // Submit to Global Leaderboard
+    if (typeof globalLeaderboard !== 'undefined') {
+        globalLeaderboard.submitScore({
+            name: playerName,
+            score: score,
+            difficulty: currentDifficulty,
+            level: currentLevel,
+            maxCombo: maxCombo
+        });
+    }
 
     showLeaderboard();
 }
 
-function showLeaderboard() {
+// NEW: Switch Leaderboard Tab
+function switchLeaderboardTab(tab) {
+    currentLeaderboardTab = tab;
+
+    // Update UI buttons
+    document.getElementById('localTabBtn').classList.toggle('active', tab === 'local');
+    document.getElementById('globalTabBtn').classList.toggle('active', tab === 'global');
+
+    // Refresh list
+    showLeaderboard();
+}
+
+async function showLeaderboard() {
     hideAllScreens();
     leaderboardScreen.classList.remove('hidden');
     scoreContainer.classList.add('hidden');
 
-    const leaderboard = getLeaderboard();
+    const leaderboardList = document.getElementById('leaderboardList');
+    const loadingSpinner = document.getElementById('loadingSpinner');
+    const title = document.getElementById('leaderboardTitle');
+
+    // Clear current list
+    leaderboardList.innerHTML = '';
+
+    if (currentLeaderboardTab === 'local') {
+        title.textContent = 'Top Local Players';
+        loadingSpinner.classList.add('hidden');
+
+        const leaderboard = getLeaderboard();
+        displayLeaderboardList(leaderboard);
+
+    } else {
+        // GLOBAL LEADERBOARD
+        title.textContent = 'Top Global Players';
+
+        if (typeof globalLeaderboard === 'undefined' || !globalLeaderboard.isOnline) {
+            leaderboardList.innerHTML = '<div class="leaderboard-entry">Offline Mode (Connect to Internet)</div>';
+            return;
+        }
+
+        loadingSpinner.classList.remove('hidden');
+
+        try {
+            const globalScores = await globalLeaderboard.getTopScores(10); // Get top 10
+            loadingSpinner.classList.add('hidden');
+            displayLeaderboardList(globalScores);
+        } catch (error) {
+            loadingSpinner.classList.add('hidden');
+            leaderboardList.innerHTML = '<div class="leaderboard-entry">Failed to load scores.</div>';
+        }
+    }
+}
+
+function displayLeaderboardList(scores) {
     const leaderboardList = document.getElementById('leaderboardList');
 
-    if (leaderboard.length === 0) {
+    if (!scores || scores.length === 0) {
         leaderboardList.innerHTML = '<div class="leaderboard-entry">No scores yet!</div>';
-    } else {
-        leaderboardList.innerHTML = leaderboard.slice(0, 5).map((entry, index) => `
-            <div class="leaderboard-entry ${index === 0 ? 'top' : ''}">
-                <span>${index + 1}. ${entry.name} (${entry.difficulty} L${entry.level})</span>
-                <span>${entry.score}</span>
-            </div>
-        `).join('');
+        return;
     }
+
+    leaderboardList.innerHTML = scores.map((entry, index) => `
+        <div class="leaderboard-entry ${index === 0 ? 'top' : ''}">
+            <span>${index + 1}. ${entry.name} <span style="font-size:0.8em; opacity:0.7;">(${entry.difficulty} L${entry.level})</span></span>
+            <span>${entry.score}</span>
+        </div>
+    `).join('');
 }
 
 function showScorePopup(x, y, points) {

@@ -6,6 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Brick Breaker Game - Enhanced Edition</title>
     <link rel="stylesheet" href="style.css">
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
 </head>
 
 <body>
@@ -125,8 +129,17 @@
             <div id="leaderboardScreen" class="screen welcome-screen hidden">
                 <div class="emoji">🏆</div>
                 <h2>Leaderboard</h2>
+
+                <div class="leaderboard-tabs">
+                    <button class="tab-btn active" onclick="switchLeaderboardTab('local')"
+                        id="localTabBtn">Local</button>
+                    <button class="tab-btn" onclick="switchLeaderboardTab('global')" id="globalTabBtn">🌏
+                        Global</button>
+                </div>
+
                 <div class="leaderboard">
-                    <h3>Top Players</h3>
+                    <h3 id="leaderboardTitle">Top Local Players</h3>
+                    <div id="loadingSpinner" class="hidden">Loading...</div>
                     <div id="leaderboardList"></div>
                 </div>
                 <button onclick="showWelcomeScreen()">← Back</button>
@@ -158,6 +171,7 @@
     </button>
 
     <script src="effects.js"></script>
+    <script src="firebase-config.js"></script>
     <script src="achievements.js"></script>
     <script src="audio.js"></script>
     <script src="game.js"></script>
