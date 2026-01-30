@@ -242,7 +242,16 @@ canvas.addEventListener('touchcancel', (e) => {
 
 // Screen Management with Transitions
 function switchScreen(screenToShow) {
-    const screens = [welcomeScreen, difficultyScreen, startScreen, gameOverScreen, gameWonScreen, leaderboardScreen, document.getElementById('pauseScreen')];
+    const screens = [
+        welcomeScreen,
+        difficultyScreen,
+        startScreen,
+        gameOverScreen,
+        gameWonScreen,
+        leaderboardScreen,
+        document.getElementById('pauseScreen'),
+        document.getElementById('achievementsScreen')
+    ];
 
     screens.forEach(s => {
         if (s === screenToShow) {
@@ -350,8 +359,16 @@ function showStartScreen() {
 }
 
 function hideAllScreens() {
-    const screens = [welcomeScreen, difficultyScreen, startScreen, gameOverScreen, gameWonScreen, leaderboardScreen];
-    screens.forEach(s => s.classList.add('hidden'));
+    const screens = [
+        welcomeScreen,
+        difficultyScreen,
+        startScreen,
+        gameOverScreen,
+        gameWonScreen,
+        leaderboardScreen,
+        document.getElementById('achievementsScreen')
+    ];
+    screens.forEach(s => s && s.classList.add('hidden'));
 }
 
 // NEW: Level completion and progression
