@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brick Breaker Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="game-container">
+        <h1>🎮 Brick Breaker</h1>
+        <div class="score" id="scoreContainer">Score: <span id="score">0</span></div>
+
+        <div class="game-area">
+            <canvas id="gameCanvas" width="600" height="600"></canvas>
+
+            <!-- Welcome Screen -->
+            <div id="welcomeScreen" class="screen welcome-screen">
+                <div class="emoji">🎯</div>
+                <h2>Welcome to Brick Breaker!</h2>
+                <p>Break all the bricks using the paddle and ball.<br>Desktop: Arrow keys | Mobile: Touch drag</p>
+                <p class="ready">Are you ready?</p>
+                <button onclick="showDifficultyScreen()">Yes, Let's Go!</button>
+                <button onclick="showLeaderboard()">View Leaderboard</button>
+            </div>
+
+            <!-- Difficulty Selection Screen -->
+            <div id="difficultyScreen" class="screen difficulty-screen hidden">
+                <div class="emoji">⚙️</div>
+                <h2>Choose Difficulty</h2>
+                <p>Select your challenge level</p>
+                <div class="difficulty-buttons">
+                    <button class="difficulty-btn easy" onclick="selectDifficulty('easy')">🟢 Easy</button>
+                    <button class="difficulty-btn medium" onclick="selectDifficulty('medium')">🟡 Medium</button>
+                    <button class="difficulty-btn hard" onclick="selectDifficulty('hard')">🔴 Hard</button>
+                </div>
+                <button onclick="showWelcomeScreen()" style="margin-top: 20px; font-size: 1em; padding: 10px 30px;">←
+                    Back</button>
+            </div>
+
+            <!-- Start Screen -->
+            <div id="startScreen" class="screen welcome-screen hidden">
+                <div class="emoji">🚀</div>
+                <h2>Get Ready!</h2>
+                <p>Desktop: Use arrow keys to move.<br>Mobile: Drag your finger on the screen.<br>Don't let the ball
+                    fall!</p>
+                <p class="ready">Difficulty: <span id="difficultyLabel">Medium</span></p>
+                <button onclick="startGame()">Start Game</button>
+            </div>
+
+            <!-- Game Over Screen -->
+            <div id="gameOverScreen" class="screen game-over-screen hidden">
+                <div class="emoji lost-emoji">😢</div>
+                <h2>Game Over!</h2>
+                <p>The ball got away from you...</p>
+                <div class="final-score">Final Score: <span id="finalScoreLost">0</span></div>
+                <input type="text" id="playerNameLost" class="name-input" placeholder="Enter your name" maxlength="15">
+                <button onclick="saveScore('lost')">Save Score</button>
+                <button onclick="showDifficultyScreen()">Try Again</button>
+            </div>
+
+            <!-- Game Won Screen -->
+            <div id="gameWonScreen" class="screen game-won-screen hidden">
+                <div class="emoji won-emoji">🎉</div>
+                <h2>You Won!</h2>
+                <p>Amazing! You destroyed all the bricks!</p>
+                <div class="final-score">Final Score: <span id="finalScoreWon">0</span></div>
+                <input type="text" id="playerNameWon" class="name-input" placeholder="Enter your name" maxlength="15">
+                <button onclick="saveScore('won')">Save Score</button>
+                <button onclick="showDifficultyScreen()">Play Again</button>
+            </div>
+
+            <!-- Pause Screen -->
+            <div id="pauseScreen" class="screen welcome-screen hidden">
+                <div class="emoji">⏸️</div>
+                <h2>Game Paused</h2>
+
+                <div class="settings-group">
+                    <div class="setting-row">
+                        <span>Music Track:</span>
+                        <button class="setting-btn-small" onclick="cycleMusic()" id="musicBtn">Retro Adventure</button>
+                    </div>
+                    <!-- Future: Speed Slider could go here -->
+                </div>
+
+                <div class="pause-menu-buttons">
+                    <button onclick="togglePause()">Resume</button>
+                    <button onclick="restartGame()">Restart</button>
+                    <button onclick="quitGame()">Quit</button>
+                </div>
+            </div>
+
+            <!-- Leaderboard Screen -->
+            <div id="leaderboardScreen" class="screen welcome-screen hidden">
+                <div class="emoji">🏆</div>
+                <h2>Leaderboard</h2>
+                <div class="leaderboard">
+                    <h3>Top Players</h3>
+                    <div id="leaderboardList"></div>
+                </div>
+                <button onclick="showWelcomeScreen()">← Back</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sound Control -->
+    <button id="soundToggle" class="sound-toggle" aria-label="Toggle Sound">
+        🔊
+    </button>
+
+    <!-- Pause Control -->
+    <button id="pauseBtn" class="pause-btn hidden" aria-label="Pause Game" onclick="togglePause()">
+        ⏸️
+    </button>
+
+
+
+    <script src="effects.js"></script>
+    <script src="achievements.js"></script>
+    <script src="audio.js"></script>
+    <script src="game.js"></script>
+</body>
+
+</html>
