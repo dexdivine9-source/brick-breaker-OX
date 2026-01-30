@@ -43,7 +43,7 @@ A modern, responsive brick breaker game built with vanilla JavaScript, HTML5 Can
 3. Start playing!
 
 ### Play Online
-[Live Demo](#) *(Add your deployment link here)*
+🎮 **[Play Now!](https://dexdivine9-source.github.io/brick-breaker-OX/)**
 
 ## 📱 Mobile Support
 
